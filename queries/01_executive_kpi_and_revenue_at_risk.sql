@@ -1,27 +1,34 @@
 -- ============================================================================
 -- Query 01: Executive KPI Scorecard & Logo vs. MRR Churn Reconciliation
--- Engine: DuckDB / ANSI SQL (Strictly Read-Only)
--- Purpose: Compute headline customer retention, MRR/ARR churn, ARPU gap,
---          and verify zero-delta accounting reconciliation from cleaned_data.csv.
+-- Engine: DuckDB / ANSI SQL (Strictly Read-Only, Multi-Table Star-Schema JOIN)
+-- Tables: fact_billing INNER JOIN dim_customers INNER JOIN dim_subscriptions
+-- Purpose: Reconcile headline retention, MRR/ARR churn, and ARPU gap across
+--          normalized relational tables with zero fan-out duplication.
 -- ============================================================================
 
-WITH base_subscribers AS (
+WITH joined_portfolio AS (
     SELECT
-        customer_id,
-        contract_type,
-        internet_service,
-        tenure_months,
-        monthly_charges,
-        annual_revenue_run_rate,
-        churn_flag,
-        mrr_lost,
-        arr_lost
-    FROM read_csv_auto('analysis/cleaned_data.csv')
+        b.customer_id,
+        c.senior_segment,
+        s.contract_type,
+        s.internet_service,
+        b.tenure_months,
+        b.monthly_charges,
+        b.annual_revenue_run_rate,
+        b.churn_flag,
+        b.mrr_lost,
+        b.arr_lost
+    FROM read_csv_auto('data/warehouse/fact_billing.csv') AS b
+    INNER JOIN read_csv_auto('data/warehouse/dim_customers.csv') AS c
+        ON b.customer_id = c.customer_id
+    INNER JOIN read_csv_auto('data/warehouse/dim_subscriptions.csv') AS s
+        ON b.customer_id = s.customer_id
 ),
 
 headline_agg AS (
     SELECT
         COUNT(*)                                                    AS total_customers,
+        COUNT(DISTINCT customer_id)                                 AS unique_customers,
         SUM(churn_flag)                                             AS churned_customers,
         COUNT(*) - SUM(churn_flag)                                  AS retained_customers,
         ROUND(SUM(monthly_charges), 2)                              AS total_mrr_usd,
@@ -34,11 +41,12 @@ headline_agg AS (
         ROUND(AVG(CASE WHEN churn_flag = 0 THEN monthly_charges END), 2) AS arpu_retained_usd,
         ROUND(AVG(CASE WHEN churn_flag = 1 THEN tenure_months END), 2)   AS avg_tenure_churned_m,
         ROUND(AVG(CASE WHEN churn_flag = 0 THEN tenure_months END), 2)   AS avg_tenure_retained_m
-    FROM base_subscribers
+    FROM joined_portfolio
 )
 
 SELECT
     total_customers,
+    unique_customers,
     churned_customers,
     retained_customers,
     ROUND(100.0 * churned_customers / NULLIF(total_customers, 0), 2)           AS logo_churn_rate_pct,

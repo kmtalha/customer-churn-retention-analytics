@@ -1,7 +1,7 @@
 {
   "company": "TelcoRetain",
   "title": "TelcoRetain — Churn, Cohort & Revenue-at-Risk Intelligence",
-  "subtitle": "Executive Retention Scorecard, Tenure Survival & ML Risk Prioritization",
+  "subtitle": "Executive Retention Scorecard, Tenure Survival & Calibrated ML Risk",
   "palette": "fintech",
   "table_name": "FactTelcoChurn",
   "measures": [
@@ -36,8 +36,8 @@
       "icon": "check"
     },
     {
-      "name": "Active High-Risk ARR ($)",
-      "expression": "SUM(FactTelcoChurn[active_at_risk_arr])",
+      "name": "Actionable At-Risk ARR ($)",
+      "expression": "SUM(FactTelcoChurn[actionable_at_risk_arr])",
       "format": "$#,0",
       "icon": "alert"
     },
@@ -54,8 +54,8 @@
       "icon": "alert"
     },
     {
-      "name": "Avg Predicted Risk",
-      "expression": "AVERAGE(FactTelcoChurn[predicted_churn_prob])",
+      "name": "Avg Calibrated Risk",
+      "expression": "AVERAGE(FactTelcoChurn[calibrated_churn_prob])",
       "format": "0.0%",
       "icon": "trend"
     }
@@ -82,7 +82,7 @@
         },
         {
           "type": "card",
-          "measure": "Active High-Risk ARR ($)",
+          "measure": "Actionable At-Risk ARR ($)",
           "icon": "check"
         },
         {
@@ -144,15 +144,15 @@
       "visuals": [
         {
           "type": "bar",
-          "title": "Active High-Risk ARR ($) by Contract Type",
+          "title": "Actionable At-Risk ARR ($) by Contract Type",
           "category": "contract_type",
-          "measure": "Active High-Risk ARR ($)",
+          "measure": "Actionable At-Risk ARR ($)",
           "top_n": 10
         },
         {
           "type": "donut",
-          "title": "Customer Portfolio Share by ML Risk Tier",
-          "category": "risk_tier",
+          "title": "Customer Portfolio Share by Intervention Tier",
+          "category": "intervention_tier",
           "measure": "Customers"
         },
         {
@@ -164,13 +164,13 @@
         },
         {
           "type": "matrix",
-          "title": "ML Risk Tier Exposure & Probability Scorecard",
-          "rows": "risk_tier",
+          "title": "2-Tier Intervention Exposure & Calibrated Risk Scorecard",
+          "rows": "intervention_tier",
           "measures": [
             "Customers",
             "Total MRR ($)",
-            "Active High-Risk ARR ($)",
-            "Avg Predicted Risk"
+            "Actionable At-Risk ARR ($)",
+            "Avg Calibrated Risk"
           ]
         }
       ]

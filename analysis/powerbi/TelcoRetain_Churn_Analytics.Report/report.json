@@ -1,0 +1,291 @@
+{
+  "id": 0,
+  "config": "{\"version\": \"5.55\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU06\", \"version\": \"5.55\", \"type\": 2}, \"customTheme\": {\"name\": \"ExecutiveTheme.json\", \"version\": \"5.55\", \"type\": 2}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useNewFilterPaneExperience\": true, \"allowChangeFilterTypes\": true, \"useStylableVisualContainerHeader\": true}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU06",
+            "path": "BaseThemes/CY24SU06.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    },
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "ExecutiveTheme.json",
+            "path": "ExecutiveTheme.json",
+            "type": 202
+          },
+          {
+            "name": "bg_page_0.png",
+            "path": "bg_page_0.png",
+            "type": 100
+          },
+          {
+            "name": "bg_page_1.png",
+            "path": "bg_page_1.png",
+            "type": 100
+          },
+          {
+            "name": "bg_page_2.png",
+            "path": "bg_page_2.png",
+            "type": 100
+          }
+        ],
+        "name": "RegisteredResources",
+        "type": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": 0,
+      "name": "Executive_Overview",
+      "displayName": "Executive Overview",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 0,
+      "filters": "[]",
+      "config": "{\"objects\": {\"background\": [{\"properties\": {\"image\": {\"image\": {\"name\": {\"expr\": {\"Literal\": {\"Value\": \"'bg_page_0.png'\"}}}, \"url\": {\"expr\": {\"ResourcePackageItem\": {\"PackageName\": \"RegisteredResources\", \"PackageType\": 1, \"ItemName\": \"bg_page_0.png\"}}}, \"scaling\": {\"expr\": {\"Literal\": {\"Value\": \"'Fit'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}]}}",
+      "visualContainers": [
+        {
+          "x": 14.0,
+          "y": 162.0,
+          "z": 6000.0,
+          "width": 164.0,
+          "height": 40.0,
+          "tabOrder": 6,
+          "filters": "[]",
+          "config": "{\"name\": \"nav_btn_0_to_1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 14.0, \"y\": 162.0, \"z\": 6000.0, \"width\": 164.0, \"height\": 40.0, \"tabOrder\": 6}}], \"singleVisual\": {\"visualType\": \"actionButton\", \"drillFilterOtherVisuals\": true, \"objects\": {\"icon\": [{\"properties\": {\"shapeType\": {\"expr\": {\"Literal\": {\"Value\": \"'blank'\"}}}}}], \"outline\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"fill\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"text\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualHeader\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualLink\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"type\": {\"expr\": {\"Literal\": {\"Value\": \"'PageNavigation'\"}}}, \"navigationSection\": {\"expr\": {\"Literal\": {\"Value\": \"'Cohort_Drivers_1'\"}}}}}]}, \"howCreated\": \"InsertVisualButton\"}}"
+        },
+        {
+          "x": 14.0,
+          "y": 212.0,
+          "z": 7000.0,
+          "width": 164.0,
+          "height": 40.0,
+          "tabOrder": 7,
+          "filters": "[]",
+          "config": "{\"name\": \"nav_btn_0_to_2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 14.0, \"y\": 212.0, \"z\": 7000.0, \"width\": 164.0, \"height\": 40.0, \"tabOrder\": 7}}], \"singleVisual\": {\"visualType\": \"actionButton\", \"drillFilterOtherVisuals\": true, \"objects\": {\"icon\": [{\"properties\": {\"shapeType\": {\"expr\": {\"Literal\": {\"Value\": \"'blank'\"}}}}}], \"outline\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"fill\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"text\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualHeader\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualLink\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"type\": {\"expr\": {\"Literal\": {\"Value\": \"'PageNavigation'\"}}}, \"navigationSection\": {\"expr\": {\"Literal\": {\"Value\": \"'ML_Revenue_at_Risk_2'\"}}}}}]}, \"howCreated\": \"InsertVisualButton\"}}"
+        },
+        {
+          "x": 222.0,
+          "y": 102.0,
+          "z": 20000.0,
+          "width": 194.0,
+          "height": 90.0,
+          "tabOrder": 20,
+          "filters": "[]",
+          "config": "{\"name\": \"card_1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 222.0, \"y\": 102.0, \"z\": 20000.0, \"width\": 194.0, \"height\": 90.0, \"tabOrder\": 20}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactTelcoChurn.Total MRR ($)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Total MRR ($)\"}, \"Name\": \"FactTelcoChurn.Total MRR ($)\", \"NativeReferenceName\": \"Total MRR ($)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#065F46'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"24D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#475569'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total MRR ($)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 486.0,
+          "y": 102.0,
+          "z": 21000.0,
+          "width": 194.0,
+          "height": 90.0,
+          "tabOrder": 21,
+          "filters": "[]",
+          "config": "{\"name\": \"card_2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 486.0, \"y\": 102.0, \"z\": 21000.0, \"width\": 194.0, \"height\": 90.0, \"tabOrder\": 21}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactTelcoChurn.MRR Churn Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"MRR Churn Rate\"}, \"Name\": \"FactTelcoChurn.MRR Churn Rate\", \"NativeReferenceName\": \"MRR Churn Rate\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#065F46'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"24D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#475569'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'MRR Churn Rate'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 750.0,
+          "y": 102.0,
+          "z": 22000.0,
+          "width": 194.0,
+          "height": 90.0,
+          "tabOrder": 22,
+          "filters": "[]",
+          "config": "{\"name\": \"card_3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 750.0, \"y\": 102.0, \"z\": 22000.0, \"width\": 194.0, \"height\": 90.0, \"tabOrder\": 22}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactTelcoChurn.Churned ARR ($)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Churned ARR ($)\"}, \"Name\": \"FactTelcoChurn.Churned ARR ($)\", \"NativeReferenceName\": \"Churned ARR ($)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#065F46'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"24D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#475569'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Churned ARR ($)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 1014.0,
+          "y": 102.0,
+          "z": 23000.0,
+          "width": 194.0,
+          "height": 90.0,
+          "tabOrder": 23,
+          "filters": "[]",
+          "config": "{\"name\": \"card_4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1014.0, \"y\": 102.0, \"z\": 23000.0, \"width\": 194.0, \"height\": 90.0, \"tabOrder\": 23}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"FactTelcoChurn.Actionable At-Risk ARR ($)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"Actionable At-Risk ARR ($)\"}, \"Name\": \"FactTelcoChurn.Actionable At-Risk ARR ($)\", \"NativeReferenceName\": \"Actionable At-Risk ARR ($)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#065F46'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"24D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#475569'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"9D\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Actionable At-Risk ARR ($)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 224.0,
+          "y": 222.0,
+          "z": 24000.0,
+          "width": 488.0,
+          "height": 338.0,
+          "tabOrder": 24,
+          "filters": "[]",
+          "config": "{\"name\": \"combo_5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 224.0, \"y\": 222.0, \"z\": 24000.0, \"width\": 488.0, \"height\": 338.0, \"tabOrder\": 24}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactTelcoChurn.tenure_cohort\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactTelcoChurn.Churned MRR ($)\"}], \"Y2\": [{\"queryRef\": \"FactTelcoChurn.Logo Churn Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"tenure_cohort\"}, \"Name\": \"FactTelcoChurn.tenure_cohort\", \"NativeReferenceName\": \"Tenure Cohort\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Churned MRR ($)\"}, \"Name\": \"FactTelcoChurn.Churned MRR ($)\", \"NativeReferenceName\": \"Churned MRR ($)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Logo Churn Rate\"}, \"Name\": \"FactTelcoChurn.Logo Churn Rate\", \"NativeReferenceName\": \"Logo Churn Rate\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Churned MRR ($)\"}}}]}, \"drillFilterOtherVisuals\": true, \"hasDefaultSort\": true, \"objects\": {\"lineStyles\": [{\"properties\": {\"strokeWidth\": {\"expr\": {\"Literal\": {\"Value\": \"3D\"}}}}}], \"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Churned MRR ($) & Logo Churn Rate by Tenure Cohort'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 752.0,
+          "y": 222.0,
+          "z": 25000.0,
+          "width": 488.0,
+          "height": 338.0,
+          "tabOrder": 25,
+          "filters": "[{\"name\": \"topn_d9dccffc\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"FactTelcoChurn\"}}, \"Property\": \"payment_method\"}}, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Top\": {\"Count\": 10, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Churned ARR ($)\"}}, \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Churned ARR ($)\"}}}]}}}]}, \"type\": \"TopN\", \"howCreated\": 0}]",
+          "config": "{\"name\": \"bar_6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 752.0, \"y\": 222.0, \"z\": 25000.0, \"width\": 488.0, \"height\": 338.0, \"tabOrder\": 25}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactTelcoChurn.payment_method\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactTelcoChurn.Churned ARR ($)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"payment_method\"}, \"Name\": \"FactTelcoChurn.payment_method\", \"NativeReferenceName\": \"Payment Method\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Churned ARR ($)\"}, \"Name\": \"FactTelcoChurn.Churned ARR ($)\", \"NativeReferenceName\": \"Churned ARR ($)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Churned ARR ($)\"}}}]}, \"drillFilterOtherVisuals\": true, \"hasDefaultSort\": true, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Churned ARR ($) by Payment Method'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 224.0,
+          "y": 596.0,
+          "z": 26000.0,
+          "width": 1016.0,
+          "height": 96.0,
+          "tabOrder": 26,
+          "filters": "[]",
+          "config": "{\"name\": \"slicer_7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 224.0, \"y\": 596.0, \"z\": 26000.0, \"width\": 1016.0, \"height\": 96.0, \"tabOrder\": 26}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"FactTelcoChurn.contract_type\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"contract_type\"}, \"Name\": \"FactTelcoChurn.contract_type\", \"NativeReferenceName\": \"Contract Type\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Basic'\"}}}}}], \"general\": [{\"properties\": {\"orientation\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Filter by Contract Type'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Cohort_Drivers_1",
+      "displayName": "Cohort & Drivers",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 1,
+      "filters": "[]",
+      "config": "{\"objects\": {\"background\": [{\"properties\": {\"image\": {\"image\": {\"name\": {\"expr\": {\"Literal\": {\"Value\": \"'bg_page_1.png'\"}}}, \"url\": {\"expr\": {\"ResourcePackageItem\": {\"PackageName\": \"RegisteredResources\", \"PackageType\": 1, \"ItemName\": \"bg_page_1.png\"}}}, \"scaling\": {\"expr\": {\"Literal\": {\"Value\": \"'Fit'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}]}}",
+      "visualContainers": [
+        {
+          "x": 14.0,
+          "y": 112.0,
+          "z": 5000.0,
+          "width": 164.0,
+          "height": 40.0,
+          "tabOrder": 5,
+          "filters": "[]",
+          "config": "{\"name\": \"nav_btn_1_to_0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 14.0, \"y\": 112.0, \"z\": 5000.0, \"width\": 164.0, \"height\": 40.0, \"tabOrder\": 5}}], \"singleVisual\": {\"visualType\": \"actionButton\", \"drillFilterOtherVisuals\": true, \"objects\": {\"icon\": [{\"properties\": {\"shapeType\": {\"expr\": {\"Literal\": {\"Value\": \"'blank'\"}}}}}], \"outline\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"fill\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"text\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualHeader\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualLink\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"type\": {\"expr\": {\"Literal\": {\"Value\": \"'PageNavigation'\"}}}, \"navigationSection\": {\"expr\": {\"Literal\": {\"Value\": \"'Executive_Overview'\"}}}}}]}, \"howCreated\": \"InsertVisualButton\"}}"
+        },
+        {
+          "x": 14.0,
+          "y": 212.0,
+          "z": 7000.0,
+          "width": 164.0,
+          "height": 40.0,
+          "tabOrder": 7,
+          "filters": "[]",
+          "config": "{\"name\": \"nav_btn_1_to_2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 14.0, \"y\": 212.0, \"z\": 7000.0, \"width\": 164.0, \"height\": 40.0, \"tabOrder\": 7}}], \"singleVisual\": {\"visualType\": \"actionButton\", \"drillFilterOtherVisuals\": true, \"objects\": {\"icon\": [{\"properties\": {\"shapeType\": {\"expr\": {\"Literal\": {\"Value\": \"'blank'\"}}}}}], \"outline\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"fill\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"text\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualHeader\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualLink\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"type\": {\"expr\": {\"Literal\": {\"Value\": \"'PageNavigation'\"}}}, \"navigationSection\": {\"expr\": {\"Literal\": {\"Value\": \"'ML_Revenue_at_Risk_2'\"}}}}}]}, \"howCreated\": \"InsertVisualButton\"}}"
+        },
+        {
+          "x": 224.0,
+          "y": 102.0,
+          "z": 20000.0,
+          "width": 488.0,
+          "height": 276.0,
+          "tabOrder": 20,
+          "filters": "[]",
+          "config": "{\"name\": \"scatter_1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 224.0, \"y\": 102.0, \"z\": 20000.0, \"width\": 488.0, \"height\": 276.0, \"tabOrder\": 20}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactTelcoChurn.security_support_bundle\", \"active\": true}], \"X\": [{\"queryRef\": \"FactTelcoChurn.Total MRR ($)\"}], \"Y\": [{\"queryRef\": \"FactTelcoChurn.Logo Churn Rate\"}], \"Size\": [{\"queryRef\": \"FactTelcoChurn.Customers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"security_support_bundle\"}, \"Name\": \"FactTelcoChurn.security_support_bundle\", \"NativeReferenceName\": \"Security Support Bundle\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Total MRR ($)\"}, \"Name\": \"FactTelcoChurn.Total MRR ($)\", \"NativeReferenceName\": \"Total MRR ($)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Logo Churn Rate\"}, \"Name\": \"FactTelcoChurn.Logo Churn Rate\", \"NativeReferenceName\": \"Logo Churn Rate\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Customers\"}, \"Name\": \"FactTelcoChurn.Customers\", \"NativeReferenceName\": \"Customers\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Security & Support Bundle: Total MRR vs Logo Churn Rate'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 752.0,
+          "y": 102.0,
+          "z": 21000.0,
+          "width": 488.0,
+          "height": 276.0,
+          "tabOrder": 21,
+          "filters": "[]",
+          "config": "{\"name\": \"donut_2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 752.0, \"y\": 102.0, \"z\": 21000.0, \"width\": 488.0, \"height\": 276.0, \"tabOrder\": 21}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactTelcoChurn.internet_service\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactTelcoChurn.Churned MRR ($)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"internet_service\"}, \"Name\": \"FactTelcoChurn.internet_service\", \"NativeReferenceName\": \"Internet Service\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Churned MRR ($)\"}, \"Name\": \"FactTelcoChurn.Churned MRR ($)\", \"NativeReferenceName\": \"Churned MRR ($)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Churned MRR ($)\"}}}]}, \"drillFilterOtherVisuals\": true, \"hasDefaultSort\": true, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Churned MRR ($) Share by Internet Service'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 224.0,
+          "y": 414.0,
+          "z": 22000.0,
+          "width": 1016.0,
+          "height": 278.0,
+          "tabOrder": 22,
+          "filters": "[]",
+          "config": "{\"name\": \"matrix_3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 224.0, \"y\": 414.0, \"z\": 22000.0, \"width\": 1016.0, \"height\": 278.0, \"tabOrder\": 22}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"FactTelcoChurn.tenure_cohort\", \"active\": true}], \"Values\": [{\"queryRef\": \"FactTelcoChurn.Customers\"}, {\"queryRef\": \"FactTelcoChurn.Logo Churn Rate\"}, {\"queryRef\": \"FactTelcoChurn.Retention Rate\"}, {\"queryRef\": \"FactTelcoChurn.Churned MRR ($)\"}, {\"queryRef\": \"FactTelcoChurn.Churned ARR ($)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"tenure_cohort\"}, \"Name\": \"FactTelcoChurn.tenure_cohort\", \"NativeReferenceName\": \"Tenure Cohort\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Customers\"}, \"Name\": \"FactTelcoChurn.Customers\", \"NativeReferenceName\": \"Customers\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Logo Churn Rate\"}, \"Name\": \"FactTelcoChurn.Logo Churn Rate\", \"NativeReferenceName\": \"Logo Churn Rate\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Retention Rate\"}, \"Name\": \"FactTelcoChurn.Retention Rate\", \"NativeReferenceName\": \"Retention Rate\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Churned MRR ($)\"}, \"Name\": \"FactTelcoChurn.Churned MRR ($)\", \"NativeReferenceName\": \"Churned MRR ($)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Churned ARR ($)\"}, \"Name\": \"FactTelcoChurn.Churned ARR ($)\", \"NativeReferenceName\": \"Churned ARR ($)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Customers\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tenure Cohort Retention & Revenue-at-Risk Scorecard'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ML_Revenue_at_Risk_2",
+      "displayName": "ML Revenue at Risk",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 2,
+      "filters": "[]",
+      "config": "{\"objects\": {\"background\": [{\"properties\": {\"image\": {\"image\": {\"name\": {\"expr\": {\"Literal\": {\"Value\": \"'bg_page_2.png'\"}}}, \"url\": {\"expr\": {\"ResourcePackageItem\": {\"PackageName\": \"RegisteredResources\", \"PackageType\": 1, \"ItemName\": \"bg_page_2.png\"}}}, \"scaling\": {\"expr\": {\"Literal\": {\"Value\": \"'Fit'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}]}}",
+      "visualContainers": [
+        {
+          "x": 14.0,
+          "y": 112.0,
+          "z": 5000.0,
+          "width": 164.0,
+          "height": 40.0,
+          "tabOrder": 5,
+          "filters": "[]",
+          "config": "{\"name\": \"nav_btn_2_to_0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 14.0, \"y\": 112.0, \"z\": 5000.0, \"width\": 164.0, \"height\": 40.0, \"tabOrder\": 5}}], \"singleVisual\": {\"visualType\": \"actionButton\", \"drillFilterOtherVisuals\": true, \"objects\": {\"icon\": [{\"properties\": {\"shapeType\": {\"expr\": {\"Literal\": {\"Value\": \"'blank'\"}}}}}], \"outline\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"fill\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"text\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualHeader\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualLink\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"type\": {\"expr\": {\"Literal\": {\"Value\": \"'PageNavigation'\"}}}, \"navigationSection\": {\"expr\": {\"Literal\": {\"Value\": \"'Executive_Overview'\"}}}}}]}, \"howCreated\": \"InsertVisualButton\"}}"
+        },
+        {
+          "x": 14.0,
+          "y": 162.0,
+          "z": 6000.0,
+          "width": 164.0,
+          "height": 40.0,
+          "tabOrder": 6,
+          "filters": "[]",
+          "config": "{\"name\": \"nav_btn_2_to_1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 14.0, \"y\": 162.0, \"z\": 6000.0, \"width\": 164.0, \"height\": 40.0, \"tabOrder\": 6}}], \"singleVisual\": {\"visualType\": \"actionButton\", \"drillFilterOtherVisuals\": true, \"objects\": {\"icon\": [{\"properties\": {\"shapeType\": {\"expr\": {\"Literal\": {\"Value\": \"'blank'\"}}}}}], \"outline\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"fill\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"text\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualHeader\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"visualLink\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"type\": {\"expr\": {\"Literal\": {\"Value\": \"'PageNavigation'\"}}}, \"navigationSection\": {\"expr\": {\"Literal\": {\"Value\": \"'Cohort_Drivers_1'\"}}}}}]}, \"howCreated\": \"InsertVisualButton\"}}"
+        },
+        {
+          "x": 224.0,
+          "y": 102.0,
+          "z": 20000.0,
+          "width": 488.0,
+          "height": 276.0,
+          "tabOrder": 20,
+          "filters": "[{\"name\": \"topn_2bfe3965\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"FactTelcoChurn\"}}, \"Property\": \"contract_type\"}}, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"Top\": {\"Count\": 10, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Actionable At-Risk ARR ($)\"}}, \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Actionable At-Risk ARR ($)\"}}}]}}}]}, \"type\": \"TopN\", \"howCreated\": 0}]",
+          "config": "{\"name\": \"bar_1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 224.0, \"y\": 102.0, \"z\": 20000.0, \"width\": 488.0, \"height\": 276.0, \"tabOrder\": 20}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactTelcoChurn.contract_type\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactTelcoChurn.Actionable At-Risk ARR ($)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"contract_type\"}, \"Name\": \"FactTelcoChurn.contract_type\", \"NativeReferenceName\": \"Contract Type\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Actionable At-Risk ARR ($)\"}, \"Name\": \"FactTelcoChurn.Actionable At-Risk ARR ($)\", \"NativeReferenceName\": \"Actionable At-Risk ARR ($)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Actionable At-Risk ARR ($)\"}}}]}, \"drillFilterOtherVisuals\": true, \"hasDefaultSort\": true, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Actionable At-Risk ARR ($) by Contract Type'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 752.0,
+          "y": 102.0,
+          "z": 21000.0,
+          "width": 488.0,
+          "height": 276.0,
+          "tabOrder": 21,
+          "filters": "[]",
+          "config": "{\"name\": \"donut_2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 752.0, \"y\": 102.0, \"z\": 21000.0, \"width\": 488.0, \"height\": 276.0, \"tabOrder\": 21}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactTelcoChurn.intervention_tier\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactTelcoChurn.Customers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"intervention_tier\"}, \"Name\": \"FactTelcoChurn.intervention_tier\", \"NativeReferenceName\": \"Intervention Tier\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Customers\"}, \"Name\": \"FactTelcoChurn.Customers\", \"NativeReferenceName\": \"Customers\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Customers\"}}}]}, \"drillFilterOtherVisuals\": true, \"hasDefaultSort\": true, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Customer Portfolio Share by Intervention Tier'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 224.0,
+          "y": 414.0,
+          "z": 22000.0,
+          "width": 488.0,
+          "height": 278.0,
+          "tabOrder": 22,
+          "filters": "[]",
+          "config": "{\"name\": \"combo_3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 224.0, \"y\": 414.0, \"z\": 22000.0, \"width\": 488.0, \"height\": 278.0, \"tabOrder\": 22}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"FactTelcoChurn.monthly_charge_tier\", \"active\": true}], \"Y\": [{\"queryRef\": \"FactTelcoChurn.Churned MRR ($)\"}], \"Y2\": [{\"queryRef\": \"FactTelcoChurn.MRR Churn Rate\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"monthly_charge_tier\"}, \"Name\": \"FactTelcoChurn.monthly_charge_tier\", \"NativeReferenceName\": \"Monthly Charge Tier\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Churned MRR ($)\"}, \"Name\": \"FactTelcoChurn.Churned MRR ($)\", \"NativeReferenceName\": \"Churned MRR ($)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"MRR Churn Rate\"}, \"Name\": \"FactTelcoChurn.MRR Churn Rate\", \"NativeReferenceName\": \"MRR Churn Rate\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"Churned MRR ($)\"}}}]}, \"drillFilterOtherVisuals\": true, \"hasDefaultSort\": true, \"objects\": {\"lineStyles\": [{\"properties\": {\"strokeWidth\": {\"expr\": {\"Literal\": {\"Value\": \"3D\"}}}}}], \"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Churned MRR ($) & MRR Churn Rate by Charge Tier'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        },
+        {
+          "x": 752.0,
+          "y": 414.0,
+          "z": 23000.0,
+          "width": 488.0,
+          "height": 278.0,
+          "tabOrder": 23,
+          "filters": "[]",
+          "config": "{\"name\": \"matrix_4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 752.0, \"y\": 414.0, \"z\": 23000.0, \"width\": 488.0, \"height\": 278.0, \"tabOrder\": 23}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"FactTelcoChurn.intervention_tier\", \"active\": true}], \"Values\": [{\"queryRef\": \"FactTelcoChurn.Customers\"}, {\"queryRef\": \"FactTelcoChurn.Total MRR ($)\"}, {\"queryRef\": \"FactTelcoChurn.Actionable At-Risk ARR ($)\"}, {\"queryRef\": \"FactTelcoChurn.Avg Calibrated Risk\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"FactTelcoChurn\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"intervention_tier\"}, \"Name\": \"FactTelcoChurn.intervention_tier\", \"NativeReferenceName\": \"Intervention Tier\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Customers\"}, \"Name\": \"FactTelcoChurn.Customers\", \"NativeReferenceName\": \"Customers\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Total MRR ($)\"}, \"Name\": \"FactTelcoChurn.Total MRR ($)\", \"NativeReferenceName\": \"Total MRR ($)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Actionable At-Risk ARR ($)\"}, \"Name\": \"FactTelcoChurn.Actionable At-Risk ARR ($)\", \"NativeReferenceName\": \"Actionable At-Risk ARR ($)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Avg Calibrated Risk\"}, \"Name\": \"FactTelcoChurn.Avg Calibrated Risk\", \"NativeReferenceName\": \"Avg Calibrated Risk\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"Customers\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FFFFFF'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"100D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#D1FAE5'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"10D\"}}}}}], \"dropShadow\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'2-Tier Intervention Exposure & Calibrated Risk Scorecard'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#064E3B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}}}]}}}"
+        }
+      ]
+    }
+  ]
+}

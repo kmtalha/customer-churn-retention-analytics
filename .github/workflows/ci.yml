@@ -25,22 +25,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run deterministic ETL & EDA pipeline (when dataset is present)
-        run: |
-          if [ -f "data/WA_Fn-UseC_-Telco-Customer-Churn.csv" ]; then
-            python technical_pack/clean_data.py
-            python technical_pack/eda_analysis.py
-            python technical_pack/generate_charts.py
-            python technical_pack/build_excel_workbook.py
-            python technical_pack/build_and_execute_notebook.py
-          else
-            echo "Raw dataset excluded from repo; running verification on committed artifacts."
-          fi
+      - name: Verify fresh-clone pytest (before regenerating state JSONs)
+        run: pytest -v
 
-      - name: Run pytest verification suite
+      - name: Run full deterministic ETL, Stats, Calibrated ML & Visualization pipeline
         run: |
-          if [ -f "analysis/cleaned_data.csv" ]; then
-            pytest -v
-          else
-            python -m py_compile technical_pack/*.py tests/*.py
-          fi
+          python src/clean_data.py
+          python src/eda_analysis.py
+          python src/generate_charts.py
+          python src/build_excel_workbook.py
+          python src/render_dashboard_previews.py
+          python src/build_and_execute_notebook.py
+
+      - name: Re-run pytest after full pipeline execution
+        run: pytest -v

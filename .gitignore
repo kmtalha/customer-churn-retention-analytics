@@ -1,5 +1,6 @@
-# Internal pipeline scratch state
+# Internal pipeline scratch state & private study notes
 analysis/state/
+analysis/DEV_WALKTHROUGH.md
 
 # Power BI Desktop local cache & user settings
 **/.pbi/localSettings.json

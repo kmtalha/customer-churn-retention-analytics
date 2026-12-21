@@ -6,11 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["DataFolderPath", "FactTelcoChurn"]
-
-annotation PBI_ProTooling = ["DevMode"]
+	annotation PBI_QueryOrder = ["DataFolderPath", "FactTelcoChurn"]
 
 ref table FactTelcoChurn
-
 ref cultureInfo en-US
-

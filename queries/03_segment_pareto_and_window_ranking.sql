@@ -1,24 +1,28 @@
 -- ============================================================================
 -- Query 03: Segment Pareto Analysis (Contract x Internet Service)
--- Engine: DuckDB / ANSI SQL (Strictly Read-Only)
+-- Engine: DuckDB / ANSI SQL (Strictly Read-Only, Multi-Table Star-Schema JOIN)
+-- Tables: fact_billing INNER JOIN dim_subscriptions
 -- Purpose: Rank cross-segments by Churned MRR & ARR using Window Functions
 --          to surface Pareto concentration of revenue leakage.
 -- ============================================================================
 
 WITH segment_metrics AS (
     SELECT
-        contract_type,
-        internet_service,
-        contract_type || ' | ' || internet_service  AS segment_name,
-        COUNT(*)                                    AS customers,
-        SUM(churn_flag)                             AS churned_customers,
-        ROUND(SUM(monthly_charges), 2)              AS total_mrr_usd,
-        ROUND(SUM(mrr_lost), 2)                     AS churned_mrr_usd,
-        ROUND(SUM(arr_lost), 2)                     AS churned_arr_usd,
-        ROUND(AVG(monthly_charges), 2)              AS avg_arpu_usd,
-        ROUND(AVG(tenure_months), 2)                AS avg_tenure_months
-    FROM read_csv_auto('analysis/cleaned_data.csv')
-    GROUP BY contract_type, internet_service
+        s.contract_type,
+        s.internet_service,
+        s.contract_type || ' | ' || s.internet_service  AS segment_name,
+        COUNT(*)                                        AS customers,
+        SUM(b.churn_flag)                               AS churned_customers,
+        ROUND(SUM(b.monthly_charges), 2)                AS total_mrr_usd,
+        ROUND(SUM(b.mrr_lost), 2)                       AS churned_mrr_usd,
+        ROUND(SUM(b.arr_lost), 2)                       AS churned_arr_usd,
+        ROUND(AVG(b.monthly_charges), 2)                AS avg_arpu_usd,
+        ROUND(AVG(b.tenure_months), 2)                  AS avg_tenure_months,
+        ROUND(AVG(s.addon_count), 2)                    AS avg_addon_count
+    FROM read_csv_auto('data/warehouse/fact_billing.csv') AS b
+    INNER JOIN read_csv_auto('data/warehouse/dim_subscriptions.csv') AS s
+        ON b.customer_id = s.customer_id
+    GROUP BY s.contract_type, s.internet_service
 ),
 
 pareto_ranked AS (
@@ -44,7 +48,8 @@ pareto_ranked AS (
             2
         )                                                                   AS cumulative_pareto_mrr_pct,
         avg_arpu_usd,
-        avg_tenure_months
+        avg_tenure_months,
+        avg_addon_count
     FROM segment_metrics
 )
 
@@ -61,6 +66,7 @@ SELECT
     share_of_churned_mrr_pct,
     cumulative_pareto_mrr_pct,
     avg_arpu_usd,
-    avg_tenure_months
+    avg_tenure_months,
+    avg_addon_count
 FROM pareto_ranked
 ORDER BY mrr_loss_rank;
