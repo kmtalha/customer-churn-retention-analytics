@@ -1,0 +1,17 @@
+# Internal pipeline scratch state
+analysis/state/
+
+# Power BI Desktop local cache & user settings
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
