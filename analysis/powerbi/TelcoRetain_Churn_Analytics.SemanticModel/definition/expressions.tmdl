@@ -1,0 +1,7 @@
+expression DataFolderPath = "C:\path\to\your\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fe84e94d-51c1-4b8a-ad33-85bffa3e53f7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

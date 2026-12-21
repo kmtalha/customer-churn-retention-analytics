@@ -1,0 +1,411 @@
+table FactTelcoChurn
+	lineageTag: d667aa77-6f49-4484-babb-79a8d18cc10f
+
+	measure 'Total MRR ($)' = SUM(FactTelcoChurn[monthly_charges])
+		formatString: $#,0.00
+		lineageTag: 34e01abd-832e-4178-a671-e3dd59543df6
+
+	measure 'Churned ARR ($)' = SUM(FactTelcoChurn[arr_lost])
+		formatString: $#,0
+		lineageTag: 01daccdc-f700-4d16-99e2-e69bc4a28053
+
+	measure 'MRR Churn Rate' = DIVIDE(SUM(FactTelcoChurn[mrr_lost]), SUM(FactTelcoChurn[monthly_charges]), 0)
+		formatString: 0.0%
+		lineageTag: 5307eb8f-9083-4a64-b670-4e763d67ce49
+
+	measure 'Logo Churn Rate' = AVERAGE(FactTelcoChurn[churn_flag])
+		formatString: 0.0%
+		lineageTag: 89237105-68e9-47ea-a5dd-b18d9a6a4417
+
+	measure 'Retention Rate' = 1 - AVERAGE(FactTelcoChurn[churn_flag])
+		formatString: 0.0%
+		lineageTag: 5a2646ce-0a8c-41b9-b207-c2b9be6d50f0
+
+	measure 'Active High-Risk ARR ($)' = SUM(FactTelcoChurn[active_at_risk_arr])
+		formatString: $#,0
+		lineageTag: 263bf8dc-24f3-422a-9ea1-8fcb438ebf7f
+
+	measure Customers = COUNTROWS(FactTelcoChurn)
+		formatString: #,0
+		lineageTag: e1f81fe0-5ee0-42f3-a000-e5d4ba9e7724
+
+	measure 'Churned MRR ($)' = SUM(FactTelcoChurn[mrr_lost])
+		formatString: $#,0
+		lineageTag: 1df39f41-9ae0-4bcb-9027-02033c41a533
+
+	measure 'Avg Predicted Risk' = AVERAGE(FactTelcoChurn[predicted_churn_prob])
+		formatString: 0.0%
+		lineageTag: 82ceaad7-eb65-4b10-87cf-1e63319c595a
+
+	measure 'Total Active At Risk Arr' = SUM(FactTelcoChurn[active_at_risk_arr])
+		formatString: #,0.00
+		lineageTag: bd032e09-0d2b-43bc-bb1e-05cc7bc15ab7
+
+	measure 'Total Records' = COUNTROWS(FactTelcoChurn)
+		formatString: #,0
+		lineageTag: 275bc199-51a9-4ac3-936e-ed7e36c6a28a
+
+	measure 'Avg Active At Risk Arr' = AVERAGE(FactTelcoChurn[active_at_risk_arr])
+		formatString: #,0.00
+		lineageTag: b226d9c2-601a-471f-b0b2-941c44ec853e
+
+	measure 'Total Active At Risk Mrr' = SUM(FactTelcoChurn[active_at_risk_mrr])
+		formatString: #,0.00
+		lineageTag: 4942f5df-1fd7-4d95-9065-562edc7819a4
+
+	measure 'Total Addon Count' = SUM(FactTelcoChurn[addon_count])
+		formatString: #,0.00
+		lineageTag: 81b424e0-d0b9-4879-93a7-ab922bd2c3a9
+
+	measure 'Avg Annual Revenue Run Rate' = AVERAGE(FactTelcoChurn[annual_revenue_run_rate])
+		formatString: 0.0%
+		lineageTag: 69ebedb5-5f52-4558-9af0-e6fbc21b110a
+
+	measure 'Avg Is Autopay' = AVERAGE(FactTelcoChurn[is_autopay])
+		formatString: 0.0%
+		lineageTag: 2d9aa604-a751-4d41-9912-6a723173cc14
+
+	column customer_id
+		dataType: string
+		lineageTag: 285ed9f3-d6af-43f0-a789-99fdfeeeb313
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 05c10fc7-73ce-4e00-bb59-f49954924cd1
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column senior_citizen
+		dataType: int64
+		formatString: #,0
+		lineageTag: 95eeeaca-f797-424e-b2cb-ec324b523c34
+		summarizeBy: sum
+		sourceColumn: senior_citizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column partner
+		dataType: string
+		lineageTag: e7570a73-f4eb-4d84-8485-af25f0d7e678
+		summarizeBy: none
+		sourceColumn: partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependents
+		dataType: string
+		lineageTag: dc427a2c-9d32-43d3-ac66-63b0c0d5b9b4
+		summarizeBy: none
+		sourceColumn: dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_months
+		dataType: int64
+		formatString: #,0
+		lineageTag: cdfc0c41-80ed-4a3a-91ed-02b5ee8848ee
+		summarizeBy: sum
+		sourceColumn: tenure_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone_service
+		dataType: string
+		lineageTag: b861e26c-4d34-499e-a1f7-3207f44469e7
+		summarizeBy: none
+		sourceColumn: phone_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column multiple_lines
+		dataType: string
+		lineageTag: 1354b45d-3b90-4eea-a8b3-3868ccc55a1d
+		summarizeBy: none
+		sourceColumn: multiple_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column internet_service
+		dataType: string
+		lineageTag: b4d032fa-4514-4b0b-b9fb-913f98d95719
+		summarizeBy: none
+		sourceColumn: internet_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column online_security
+		dataType: string
+		lineageTag: 83bb924e-3569-475e-aaab-71d3851438f0
+		summarizeBy: none
+		sourceColumn: online_security
+
+		annotation SummarizationSetBy = Automatic
+
+	column online_backup
+		dataType: string
+		lineageTag: 82e46047-7328-407e-a523-c3256cbb5cc1
+		summarizeBy: none
+		sourceColumn: online_backup
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_protection
+		dataType: string
+		lineageTag: 8db5e3e8-b9c5-4cee-8bca-99af24f43945
+		summarizeBy: none
+		sourceColumn: device_protection
+
+		annotation SummarizationSetBy = Automatic
+
+	column tech_support
+		dataType: string
+		lineageTag: 4b8337f3-75a9-4e99-91db-ffdb87f975b7
+		summarizeBy: none
+		sourceColumn: tech_support
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_tv
+		dataType: string
+		lineageTag: dff603b5-269c-42dc-a1b0-bed1826c08a3
+		summarizeBy: none
+		sourceColumn: streaming_tv
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_movies
+		dataType: string
+		lineageTag: 4e8b98b9-012e-4c54-b422-441b23c0c576
+		summarizeBy: none
+		sourceColumn: streaming_movies
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_type
+		dataType: string
+		lineageTag: 927867cf-8cf9-490e-9aa7-03dd76623082
+		summarizeBy: none
+		sourceColumn: contract_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column paperless_billing
+		dataType: string
+		lineageTag: 663d0ef5-c562-4acf-8d17-4512b7cbe1ba
+		summarizeBy: none
+		sourceColumn: paperless_billing
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: a733c573-af04-4351-927e-f66dbd531b72
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_charges
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 97274733-7d8c-4e24-ba6b-069d9d9f31f6
+		summarizeBy: sum
+		sourceColumn: monthly_charges
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_charges
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aca4bb4e-9168-42f3-bb32-a1e4b3b61a22
+		summarizeBy: sum
+		sourceColumn: total_charges
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_charges_imputed
+		dataType: int64
+		formatString: #,0
+		lineageTag: fbe6436f-1674-46d6-8579-c4e026b9b35b
+		summarizeBy: sum
+		sourceColumn: total_charges_imputed
+
+		annotation SummarizationSetBy = Automatic
+
+	column senior_segment
+		dataType: string
+		lineageTag: 779e06cb-0172-4088-b15a-8efdd5f09fb3
+		summarizeBy: none
+		sourceColumn: senior_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_cohort
+		dataType: string
+		lineageTag: 358ed79b-f717-4533-a90c-6793f47ff056
+		summarizeBy: none
+		sourceColumn: tenure_cohort
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_cohort_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: fc4a6881-e17b-404a-9d83-78ebf837e258
+		summarizeBy: sum
+		sourceColumn: tenure_cohort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_autopay
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7868882b-8cec-44a7-987e-28f98dcf97fc
+		summarizeBy: sum
+		sourceColumn: is_autopay
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_revenue_run_rate
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9d7bf1d1-db37-4735-b749-afc639c48bf3
+		summarizeBy: sum
+		sourceColumn: annual_revenue_run_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column addon_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: d218f690-1124-4b50-83e3-ea241c71edea
+		summarizeBy: sum
+		sourceColumn: addon_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column security_support_bundle
+		dataType: string
+		lineageTag: 1b54f868-2fbf-4d7b-b463-7717f0fc6886
+		summarizeBy: none
+		sourceColumn: security_support_bundle
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_charge_tier
+		dataType: string
+		lineageTag: 0eebc484-d8a1-4b5c-b5ff-14299f71be17
+		summarizeBy: none
+		sourceColumn: monthly_charge_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column churn_flag
+		dataType: int64
+		formatString: #,0
+		lineageTag: 50fa2f23-0c20-4dbb-85ca-d0e60d604ecd
+		summarizeBy: sum
+		sourceColumn: churn_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column churn_status
+		dataType: string
+		lineageTag: 8fe32a05-29d4-4d39-8416-20a7c9804a6d
+		summarizeBy: none
+		sourceColumn: churn_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column mrr_lost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5d70eee0-fe54-4a84-98fd-1f9d1ae34453
+		summarizeBy: sum
+		sourceColumn: mrr_lost
+
+		annotation SummarizationSetBy = Automatic
+
+	column arr_lost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d8483688-7fec-43cd-845f-68c30c026630
+		summarizeBy: sum
+		sourceColumn: arr_lost
+
+		annotation SummarizationSetBy = Automatic
+
+	column matured_6m_flag
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7f09f17f-4027-44d4-a8ff-519948704570
+		summarizeBy: sum
+		sourceColumn: matured_6m_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column matured_12m_flag
+		dataType: int64
+		formatString: #,0
+		lineageTag: 32f21f38-9139-4d08-9ef8-f92d4b70ac45
+		summarizeBy: sum
+		sourceColumn: matured_12m_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_churn_prob
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ba85c4d2-30e3-4089-bae7-f676ae52da8b
+		summarizeBy: sum
+		sourceColumn: predicted_churn_prob
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_tier
+		dataType: string
+		lineageTag: 9443ae69-fe36-442f-9f58-6af9c68ae322
+		summarizeBy: none
+		sourceColumn: risk_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_at_risk_mrr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: beb8e75a-c71e-4c37-8b60-6ebbd81348fe
+		summarizeBy: sum
+		sourceColumn: active_at_risk_mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_at_risk_arr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aba7c641-ab43-4520-95ce-d119d6382583
+		summarizeBy: sum
+		sourceColumn: active_at_risk_arr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTelcoChurn = m
+		mode: import
+		source =
+				let
+					FilePath = Text.TrimEnd(DataFolderPath, {"\", "/"}) & "\" & "telco_churn_bi_ready.csv",
+					Source = Csv.Document(File.Contents(FilePath), [Delimiter=",", Columns=39, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"customer_id", type text}, {"gender", type text}, {"senior_citizen", Int64.Type}, {"partner", type text}, {"dependents", type text}, {"tenure_months", Int64.Type}, {"phone_service", type text}, {"multiple_lines", type text}, {"internet_service", type text}, {"online_security", type text}, {"online_backup", type text}, {"device_protection", type text}, {"tech_support", type text}, {"streaming_tv", type text}, {"streaming_movies", type text}, {"contract_type", type text}, {"paperless_billing", type text}, {"payment_method", type text}, {"monthly_charges", type number}, {"total_charges", type number}, {"total_charges_imputed", Int64.Type}, {"senior_segment", type text}, {"tenure_cohort", type text}, {"tenure_cohort_order", Int64.Type}, {"is_autopay", Int64.Type}, {"annual_revenue_run_rate", type number}, {"addon_count", Int64.Type}, {"security_support_bundle", type text}, {"monthly_charge_tier", type text}, {"churn_flag", Int64.Type}, {"churn_status", type text}, {"mrr_lost", type number}, {"arr_lost", type number}, {"matured_6m_flag", Int64.Type}, {"matured_12m_flag", Int64.Type}, {"predicted_churn_prob", type number}, {"risk_tier", type text}, {"active_at_risk_mrr", type number}, {"active_at_risk_arr", type number}})
+				in
+					#"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table
+

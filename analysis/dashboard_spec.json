@@ -1,0 +1,179 @@
+{
+  "company": "TelcoRetain",
+  "title": "TelcoRetain — Churn, Cohort & Revenue-at-Risk Intelligence",
+  "subtitle": "Executive Retention Scorecard, Tenure Survival & ML Risk Prioritization",
+  "palette": "fintech",
+  "table_name": "FactTelcoChurn",
+  "measures": [
+    {
+      "name": "Total MRR ($)",
+      "expression": "SUM(FactTelcoChurn[monthly_charges])",
+      "format": "$#,0.00",
+      "icon": "revenue"
+    },
+    {
+      "name": "Churned ARR ($)",
+      "expression": "SUM(FactTelcoChurn[arr_lost])",
+      "format": "$#,0",
+      "icon": "alert"
+    },
+    {
+      "name": "MRR Churn Rate",
+      "expression": "DIVIDE(SUM(FactTelcoChurn[mrr_lost]), SUM(FactTelcoChurn[monthly_charges]), 0)",
+      "format": "0.0%",
+      "icon": "trend"
+    },
+    {
+      "name": "Logo Churn Rate",
+      "expression": "AVERAGE(FactTelcoChurn[churn_flag])",
+      "format": "0.0%",
+      "icon": "orders"
+    },
+    {
+      "name": "Retention Rate",
+      "expression": "1 - AVERAGE(FactTelcoChurn[churn_flag])",
+      "format": "0.0%",
+      "icon": "check"
+    },
+    {
+      "name": "Active High-Risk ARR ($)",
+      "expression": "SUM(FactTelcoChurn[active_at_risk_arr])",
+      "format": "$#,0",
+      "icon": "alert"
+    },
+    {
+      "name": "Customers",
+      "expression": "COUNTROWS(FactTelcoChurn)",
+      "format": "#,0",
+      "icon": "orders"
+    },
+    {
+      "name": "Churned MRR ($)",
+      "expression": "SUM(FactTelcoChurn[mrr_lost])",
+      "format": "$#,0",
+      "icon": "alert"
+    },
+    {
+      "name": "Avg Predicted Risk",
+      "expression": "AVERAGE(FactTelcoChurn[predicted_churn_prob])",
+      "format": "0.0%",
+      "icon": "trend"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Executive Overview",
+      "layout": "kpis_2charts_slicer",
+      "visuals": [
+        {
+          "type": "card",
+          "measure": "Total MRR ($)",
+          "icon": "revenue"
+        },
+        {
+          "type": "card",
+          "measure": "MRR Churn Rate",
+          "icon": "trend"
+        },
+        {
+          "type": "card",
+          "measure": "Churned ARR ($)",
+          "icon": "alert"
+        },
+        {
+          "type": "card",
+          "measure": "Active High-Risk ARR ($)",
+          "icon": "check"
+        },
+        {
+          "type": "combo",
+          "title": "Churned MRR ($) & Logo Churn Rate by Tenure Cohort",
+          "category": "tenure_cohort",
+          "column_measure": "Churned MRR ($)",
+          "line_measure": "Logo Churn Rate"
+        },
+        {
+          "type": "bar",
+          "title": "Churned ARR ($) by Payment Method",
+          "category": "payment_method",
+          "measure": "Churned ARR ($)",
+          "top_n": 10
+        },
+        {
+          "type": "slicer",
+          "title": "Filter by Contract Type",
+          "column": "contract_type"
+        }
+      ]
+    },
+    {
+      "name": "Cohort & Drivers",
+      "layout": "top2_bottom1",
+      "visuals": [
+        {
+          "type": "scatter",
+          "title": "Security & Support Bundle: Total MRR vs Logo Churn Rate",
+          "details": "security_support_bundle",
+          "x_measure": "Total MRR ($)",
+          "y_measure": "Logo Churn Rate",
+          "size_measure": "Customers"
+        },
+        {
+          "type": "donut",
+          "title": "Churned MRR ($) Share by Internet Service",
+          "category": "internet_service",
+          "measure": "Churned MRR ($)"
+        },
+        {
+          "type": "matrix",
+          "title": "Tenure Cohort Retention & Revenue-at-Risk Scorecard",
+          "rows": "tenure_cohort",
+          "measures": [
+            "Customers",
+            "Logo Churn Rate",
+            "Retention Rate",
+            "Churned MRR ($)",
+            "Churned ARR ($)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ML Revenue at Risk",
+      "layout": "2x2",
+      "visuals": [
+        {
+          "type": "bar",
+          "title": "Active High-Risk ARR ($) by Contract Type",
+          "category": "contract_type",
+          "measure": "Active High-Risk ARR ($)",
+          "top_n": 10
+        },
+        {
+          "type": "donut",
+          "title": "Customer Portfolio Share by ML Risk Tier",
+          "category": "risk_tier",
+          "measure": "Customers"
+        },
+        {
+          "type": "combo",
+          "title": "Churned MRR ($) & MRR Churn Rate by Charge Tier",
+          "category": "monthly_charge_tier",
+          "column_measure": "Churned MRR ($)",
+          "line_measure": "MRR Churn Rate"
+        },
+        {
+          "type": "matrix",
+          "title": "ML Risk Tier Exposure & Probability Scorecard",
+          "rows": "risk_tier",
+          "measures": [
+            "Customers",
+            "Total MRR ($)",
+            "Active High-Risk ARR ($)",
+            "Avg Predicted Risk"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "TelcoRetain_Churn_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5cc59904-a769-4f11-8316-d28d87ec9a0c"
+  }
+}
