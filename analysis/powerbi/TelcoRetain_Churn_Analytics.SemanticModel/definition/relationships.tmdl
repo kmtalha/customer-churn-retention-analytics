@@ -1,0 +1,9 @@
+relationship 6ebd028b-9353-4c98-90d0-3ede04285f00
+	fromColumn: FactBilling.customer_id
+	toColumn: DimCustomers.customer_id
+	crossFilteringBehavior: oneDirection
+
+relationship 31aac9c7-eb86-45e3-8840-4fe3600a42a4
+	fromColumn: FactBilling.customer_id
+	toColumn: DimSubscriptions.customer_id
+	crossFilteringBehavior: oneDirection

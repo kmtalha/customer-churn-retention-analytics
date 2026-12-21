@@ -135,7 +135,9 @@ def test_calibrated_scores_and_two_tier_threshold_consistency() -> None:
         assert champ["calibration_ece"] < 0.025
 
 
-def test_powerbi_curated_measures_and_portability() -> None:
+def test_powerbi_star_schema_curated_measures_and_portability() -> None:
+    assert not (ROOT / "src" / "render_dashboard_previews.py").exists(), "Fake mockup preview script must not exist"
+
     pbip_files = list(POWERBI_DIR.glob("*.pbip"))
     assert len(pbip_files) == 1
 
@@ -146,20 +148,25 @@ def test_powerbi_curated_measures_and_portability() -> None:
         report_json = next(POWERBI_DIR.rglob("report.json"))
         assert len(json.loads(report_json.read_text(encoding="utf-8"))["sections"]) == 3
 
-    fact_tmdl = (
-        POWERBI_DIR
-        / "TelcoRetain_Churn_Analytics.SemanticModel"
-        / "definition"
-        / "tables"
-        / "FactTelcoChurn.tmdl"
-    ).read_text(encoding="utf-8")
+    sm_def = POWERBI_DIR / "TelcoRetain_Churn_Analytics.SemanticModel" / "definition"
+    tables_dir = sm_def / "tables"
+    for tbl_file in ("FactBilling.tmdl", "DimCustomers.tmdl", "DimSubscriptions.tmdl"):
+        assert (tables_dir / tbl_file).exists(), f"Missing Star Schema table {tbl_file}"
 
-    # Zero noisy boilerplate auto-measures and zero broken TrimEnd syntax
+    rel_text = (sm_def / "relationships.tmdl").read_text(encoding="utf-8")
+    assert "FactBilling.customer_id" in rel_text
+    assert "DimCustomers.customer_id" in rel_text
+    assert "DimSubscriptions.customer_id" in rel_text
+
+    fact_tmdl = (tables_dir / "FactBilling.tmdl").read_text(encoding="utf-8")
     assert "Total Addon Count" not in fact_tmdl
     assert "Avg Annual Revenue Run Rate" not in fact_tmdl
     assert 'Text.TrimEnd(DataFolderPath, {"\\", "/"})' in fact_tmdl
+
     for tmdl in POWERBI_DIR.rglob("*.tmdl"):
-        assert HARDCODED_PATH_RE.search(tmdl.read_text(encoding="utf-8")) is None
+        tmdl_text = tmdl.read_text(encoding="utf-8")
+        assert HARDCODED_PATH_RE.search(tmdl_text) is None
+        assert 'Text.TrimEnd(DataFolderPath, "\\/")' not in tmdl_text
 
 
 def test_charts_previews_excel_and_executed_notebook() -> None:

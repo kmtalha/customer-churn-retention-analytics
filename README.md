@@ -27,7 +27,7 @@ An end-to-end **Customer Churn, Cohort Survival & Revenue-at-Risk** analytics pr
 
 ## 3-Page SaaS Power BI Desktop Dashboard (`.pbip`, FinTech Palette)
 
-Built with 9 curated DAX measures (`DIVIDE`, `AVERAGE`, `SUM`, `COUNTROWS`), 2x Retina canvas wallpapers, clickable sidebar navigation, and a portable `DataFolderPath` Power Query parameter (zero hardcoded local paths).
+Built on a **3-table relational Star Schema** (`FactBilling` → `DimCustomers` & `DimSubscriptions` via 1-to-Many `customer_id` relationships) with 9 curated DAX measures (`DIVIDE`, `AVERAGE`, `SUM`, `COUNTROWS`), 2x Retina canvas wallpapers, clickable sidebar navigation, and a portable `DataFolderPath` Power Query parameter (zero hardcoded local paths).
 
 ### Page 1 — Executive Overview
 ![Power BI Dashboard Page 1 Executive Overview](images/dashboard_page1_overview.png)
@@ -83,7 +83,6 @@ customer-churn-retention-analytics/
 │   ├── clean_data.py                                     # Deterministic ETL, PII scan & star-schema normalization
 │   ├── eda_analysis.py                                   # LPM vs. Logit, calibrated ML, PR tuning & Net ROI
 │   ├── generate_charts.py                                # Reproducible 6-chart matplotlib generator (300 DPI)
-│   ├── render_dashboard_previews.py                      # Renders 3 Power BI page previews onto 2x Retina canvases
 │   ├── build_excel_workbook.py                           # openpyxl 4-tab live-formula workbook builder
 │   └── build_and_execute_notebook.py                     # Programmatic Jupyter Notebook executor
 ├── notebooks/
@@ -99,7 +98,7 @@ customer-churn-retention-analytics/
 │   ├── dashboard_spec.json                               # Power BI layout & curated DAX specification
 │   └── powerbi/                                          # 3-page SaaS Power BI Desktop project (.pbip)
 │       ├── TelcoRetain_Churn_Analytics.pbip
-│       ├── TelcoRetain_Churn_Analytics.SemanticModel/    # Curated TMDL model (9 DAX measures, DataFolderPath)
+│       ├── TelcoRetain_Churn_Analytics.SemanticModel/    # Star-Schema TMDL (FactBilling, DimCustomers, DimSubscriptions)
 │       ├── TelcoRetain_Churn_Analytics.Report/           # PBIR-Legacy report + 2x Retina SaaS wallpapers
 │       └── HOW_TO_OPEN_IN_POWER_BI.md
 ├── tests/
@@ -121,14 +120,13 @@ python src/clean_data.py
 python src/eda_analysis.py
 python src/generate_charts.py
 python src/build_excel_workbook.py
-python src/render_dashboard_previews.py
 python src/build_and_execute_notebook.py
 
 # Run fresh-clone-safe test suite
 pytest -v
 ```
 
-To open the Power BI project locally, open `analysis/powerbi/TelcoRetain_Churn_Analytics.pbip` in **Power BI Desktop**, set **Home → Transform data → Edit parameters → `DataFolderPath`** to your local `analysis` folder, and click **Refresh**.
+To open the Power BI project locally, open `analysis/powerbi/TelcoRetain_Churn_Analytics.pbip` in **Power BI Desktop**, set **Home → Transform data → Edit parameters → `DataFolderPath`** to your local `data/warehouse` folder, and click **Refresh**.
 
 ---
 

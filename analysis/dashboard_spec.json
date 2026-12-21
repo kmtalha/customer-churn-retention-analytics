@@ -1,61 +1,61 @@
 {
   "company": "TelcoRetain",
   "title": "TelcoRetain — Churn, Cohort & Revenue-at-Risk Intelligence",
-  "subtitle": "Executive Retention Scorecard, Tenure Survival & Calibrated ML Risk",
+  "subtitle": "Star-Schema Executive Scorecard, Tenure Survival & Calibrated ML Risk",
   "palette": "fintech",
-  "table_name": "FactTelcoChurn",
+  "table_name": "FactBilling",
   "measures": [
     {
       "name": "Total MRR ($)",
-      "expression": "SUM(FactTelcoChurn[monthly_charges])",
+      "expression": "SUM(FactBilling[monthly_charges])",
       "format": "$#,0.00",
       "icon": "revenue"
     },
     {
       "name": "Churned ARR ($)",
-      "expression": "SUM(FactTelcoChurn[arr_lost])",
+      "expression": "SUM(FactBilling[arr_lost])",
       "format": "$#,0",
       "icon": "alert"
     },
     {
       "name": "MRR Churn Rate",
-      "expression": "DIVIDE(SUM(FactTelcoChurn[mrr_lost]), SUM(FactTelcoChurn[monthly_charges]), 0)",
+      "expression": "DIVIDE(SUM(FactBilling[mrr_lost]), SUM(FactBilling[monthly_charges]), 0)",
       "format": "0.0%",
       "icon": "trend"
     },
     {
       "name": "Logo Churn Rate",
-      "expression": "AVERAGE(FactTelcoChurn[churn_flag])",
+      "expression": "AVERAGE(FactBilling[churn_flag])",
       "format": "0.0%",
       "icon": "orders"
     },
     {
       "name": "Retention Rate",
-      "expression": "1 - AVERAGE(FactTelcoChurn[churn_flag])",
+      "expression": "1 - AVERAGE(FactBilling[churn_flag])",
       "format": "0.0%",
       "icon": "check"
     },
     {
       "name": "Actionable At-Risk ARR ($)",
-      "expression": "SUM(FactTelcoChurn[actionable_at_risk_arr])",
+      "expression": "SUM(FactBilling[actionable_at_risk_arr])",
       "format": "$#,0",
       "icon": "alert"
     },
     {
       "name": "Customers",
-      "expression": "COUNTROWS(FactTelcoChurn)",
+      "expression": "COUNTROWS(FactBilling)",
       "format": "#,0",
       "icon": "orders"
     },
     {
       "name": "Churned MRR ($)",
-      "expression": "SUM(FactTelcoChurn[mrr_lost])",
+      "expression": "SUM(FactBilling[mrr_lost])",
       "format": "$#,0",
       "icon": "alert"
     },
     {
       "name": "Avg Calibrated Risk",
-      "expression": "AVERAGE(FactTelcoChurn[calibrated_churn_prob])",
+      "expression": "AVERAGE(FactBilling[calibrated_churn_prob])",
       "format": "0.0%",
       "icon": "trend"
     }
@@ -88,21 +88,21 @@
         {
           "type": "combo",
           "title": "Churned MRR ($) & Logo Churn Rate by Tenure Cohort",
-          "category": "tenure_cohort",
+          "category": "FactBilling.tenure_cohort",
           "column_measure": "Churned MRR ($)",
           "line_measure": "Logo Churn Rate"
         },
         {
           "type": "bar",
           "title": "Churned ARR ($) by Payment Method",
-          "category": "payment_method",
+          "category": "FactBilling.payment_method",
           "measure": "Churned ARR ($)",
           "top_n": 10
         },
         {
           "type": "slicer",
           "title": "Filter by Contract Type",
-          "column": "contract_type"
+          "column": "DimSubscriptions.contract_type"
         }
       ]
     },
@@ -113,7 +113,7 @@
         {
           "type": "scatter",
           "title": "Security & Support Bundle: Total MRR vs Logo Churn Rate",
-          "details": "security_support_bundle",
+          "details": "DimSubscriptions.security_support_bundle",
           "x_measure": "Total MRR ($)",
           "y_measure": "Logo Churn Rate",
           "size_measure": "Customers"
@@ -121,13 +121,13 @@
         {
           "type": "donut",
           "title": "Churned MRR ($) Share by Internet Service",
-          "category": "internet_service",
+          "category": "DimSubscriptions.internet_service",
           "measure": "Churned MRR ($)"
         },
         {
           "type": "matrix",
           "title": "Tenure Cohort Retention & Revenue-at-Risk Scorecard",
-          "rows": "tenure_cohort",
+          "rows": "FactBilling.tenure_cohort",
           "measures": [
             "Customers",
             "Logo Churn Rate",
@@ -145,27 +145,27 @@
         {
           "type": "bar",
           "title": "Actionable At-Risk ARR ($) by Contract Type",
-          "category": "contract_type",
+          "category": "DimSubscriptions.contract_type",
           "measure": "Actionable At-Risk ARR ($)",
           "top_n": 10
         },
         {
           "type": "donut",
           "title": "Customer Portfolio Share by Intervention Tier",
-          "category": "intervention_tier",
+          "category": "FactBilling.intervention_tier",
           "measure": "Customers"
         },
         {
           "type": "combo",
           "title": "Churned MRR ($) & MRR Churn Rate by Charge Tier",
-          "category": "monthly_charge_tier",
+          "category": "FactBilling.monthly_charge_tier",
           "column_measure": "Churned MRR ($)",
           "line_measure": "MRR Churn Rate"
         },
         {
           "type": "matrix",
           "title": "2-Tier Intervention Exposure & Calibrated Risk Scorecard",
-          "rows": "intervention_tier",
+          "rows": "FactBilling.intervention_tier",
           "measures": [
             "Customers",
             "Total MRR ($)",

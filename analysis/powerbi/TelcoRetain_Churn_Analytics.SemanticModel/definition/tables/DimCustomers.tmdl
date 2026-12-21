@@ -1,0 +1,67 @@
+table DimCustomers
+	lineageTag: c87b97a0-fb6f-4bf7-9c67-509f2945304f
+
+	column customer_id
+		dataType: string
+		isKey
+		lineageTag: 11961b09-6ab0-45c3-b0ee-c8510930d59b
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 84191ebb-47e7-4e60-aecb-5cc67da9224a
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column senior_citizen
+		dataType: int64
+		formatString: #,0
+		lineageTag: 58737514-a5ed-4370-b0a6-70ae4aea1de0
+		summarizeBy: sum
+		sourceColumn: senior_citizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column senior_segment
+		dataType: string
+		lineageTag: 591bd6ed-9879-4bef-9283-ff73688255d3
+		summarizeBy: none
+		sourceColumn: senior_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column partner
+		dataType: string
+		lineageTag: 56501d59-c517-4e93-9403-81cd7fadf6c4
+		summarizeBy: none
+		sourceColumn: partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependents
+		dataType: string
+		lineageTag: c6ab2b18-075b-4759-beff-b6815f470630
+		summarizeBy: none
+		sourceColumn: dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomers = m
+		mode: import
+		source =
+				let
+					FilePath = Text.TrimEnd(DataFolderPath, {"\", "/"}) & "\" & "dim_customers.csv",
+					Source = Csv.Document(File.Contents(FilePath), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"customer_id", type text}, {"gender", type text}, {"senior_citizen", Int64.Type}, {"senior_segment", type text}, {"partner", type text}, {"dependents", type text}})
+				in
+					#"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table

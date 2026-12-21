@@ -1,0 +1,244 @@
+table FactBilling
+	lineageTag: 8cb907a4-afa1-44d8-be1e-e482c7f038c7
+
+	measure 'Total MRR ($)' = SUM(FactBilling[monthly_charges])
+		formatString: $#,0.00
+		lineageTag: 61df0df0-736c-470d-8f02-8fb66cdbcae3
+
+	measure 'Churned ARR ($)' = SUM(FactBilling[arr_lost])
+		formatString: $#,0
+		lineageTag: 0910203c-2363-49db-8304-fb4ef377150c
+
+	measure 'MRR Churn Rate' = DIVIDE(SUM(FactBilling[mrr_lost]), SUM(FactBilling[monthly_charges]), 0)
+		formatString: 0.0%
+		lineageTag: 8a4a7e47-4f34-4052-8715-9b171361039d
+
+	measure 'Logo Churn Rate' = AVERAGE(FactBilling[churn_flag])
+		formatString: 0.0%
+		lineageTag: 729c2570-c567-4bf6-b459-c7b34876a43b
+
+	measure 'Retention Rate' = 1 - AVERAGE(FactBilling[churn_flag])
+		formatString: 0.0%
+		lineageTag: 237baab0-bd58-492d-8e85-981bc5834645
+
+	measure 'Actionable At-Risk ARR ($)' = SUM(FactBilling[actionable_at_risk_arr])
+		formatString: $#,0
+		lineageTag: 3f4daf7c-5176-402a-8012-5322e5781779
+
+	measure Customers = COUNTROWS(FactBilling)
+		formatString: #,0
+		lineageTag: f9a96fca-3fdf-4eed-a6ed-015e447e058a
+
+	measure 'Churned MRR ($)' = SUM(FactBilling[mrr_lost])
+		formatString: $#,0
+		lineageTag: 695264d9-8e97-473d-b6a1-a8529850d195
+
+	measure 'Avg Calibrated Risk' = AVERAGE(FactBilling[calibrated_churn_prob])
+		formatString: 0.0%
+		lineageTag: 6c9ca7eb-4d77-499d-b611-94262864e401
+
+	column customer_id
+		dataType: string
+		lineageTag: 7e06de7e-0ade-44e1-a87c-2f23251dc134
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_months
+		dataType: int64
+		formatString: #,0
+		lineageTag: f12e88b8-e74d-4bea-9f03-1e215974eb9f
+		summarizeBy: sum
+		sourceColumn: tenure_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_cohort
+		dataType: string
+		lineageTag: c6d9716d-aba8-4755-be46-57ce1b01041f
+		summarizeBy: none
+		sourceColumn: tenure_cohort
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_cohort_order
+		dataType: int64
+		formatString: #,0
+		lineageTag: 394fa6a2-2d58-42ad-902b-bce4ebbd0127
+		summarizeBy: sum
+		sourceColumn: tenure_cohort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 1d661a55-7367-481f-ac28-af664ab8f157
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column paperless_billing
+		dataType: string
+		lineageTag: 25638605-b1ae-4fc5-907a-f0b14349e3ce
+		summarizeBy: none
+		sourceColumn: paperless_billing
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_autopay
+		dataType: int64
+		formatString: #,0
+		lineageTag: fd5e4801-da70-4709-83dc-13c3fa6732ab
+		summarizeBy: sum
+		sourceColumn: is_autopay
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_charges
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bd593901-6644-4073-b138-f777fc29bad0
+		summarizeBy: sum
+		sourceColumn: monthly_charges
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_charges
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a6a21196-8c5c-4e51-b100-269d559d9152
+		summarizeBy: sum
+		sourceColumn: total_charges
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_charges_imputed
+		dataType: int64
+		formatString: #,0
+		lineageTag: a0379246-2509-4b85-a8fd-e9642ce827ea
+		summarizeBy: sum
+		sourceColumn: total_charges_imputed
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_revenue_run_rate
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 34fba423-c49a-4056-bc77-02763e3dfb71
+		summarizeBy: sum
+		sourceColumn: annual_revenue_run_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_charge_tier
+		dataType: string
+		lineageTag: 80d3c25c-6761-4fe6-a32a-28c3f1bb27ef
+		summarizeBy: none
+		sourceColumn: monthly_charge_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column churn_flag
+		dataType: int64
+		formatString: #,0
+		lineageTag: a38fad96-92e1-472c-a20d-46c4bb51b3b6
+		summarizeBy: sum
+		sourceColumn: churn_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column churn_status
+		dataType: string
+		lineageTag: 0a40c22a-6697-4e9b-b5d7-760c8d32d14f
+		summarizeBy: none
+		sourceColumn: churn_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column mrr_lost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 06ece8df-7327-4a4a-9400-f13adb128a15
+		summarizeBy: sum
+		sourceColumn: mrr_lost
+
+		annotation SummarizationSetBy = Automatic
+
+	column arr_lost
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bd9c7d35-6b4a-4225-91d8-65605aa4ad24
+		summarizeBy: sum
+		sourceColumn: arr_lost
+
+		annotation SummarizationSetBy = Automatic
+
+	column matured_6m_flag
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5c75a9ec-1d3b-492a-8722-3e18ad03155a
+		summarizeBy: sum
+		sourceColumn: matured_6m_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column matured_12m_flag
+		dataType: int64
+		formatString: #,0
+		lineageTag: 97fda544-3a94-4657-8fa5-3d3ffe77ef69
+		summarizeBy: sum
+		sourceColumn: matured_12m_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column calibrated_churn_prob
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 82e4b8d9-338b-4e04-8a98-a0de06a4b40d
+		summarizeBy: sum
+		sourceColumn: calibrated_churn_prob
+
+		annotation SummarizationSetBy = Automatic
+
+	column intervention_tier
+		dataType: string
+		lineageTag: c299065c-7936-493e-ba04-a1f51b5f530d
+		summarizeBy: none
+		sourceColumn: intervention_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column actionable_at_risk_mrr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5d1d39eb-7582-4a2d-b155-ae4d10dc0f41
+		summarizeBy: sum
+		sourceColumn: actionable_at_risk_mrr
+
+		annotation SummarizationSetBy = Automatic
+
+	column actionable_at_risk_arr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1b530e33-3ee2-4ec2-b951-d2a210a6c1fa
+		summarizeBy: sum
+		sourceColumn: actionable_at_risk_arr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactBilling = m
+		mode: import
+		source =
+				let
+					FilePath = Text.TrimEnd(DataFolderPath, {"\", "/"}) & "\" & "fact_billing.csv",
+					Source = Csv.Document(File.Contents(FilePath), [Delimiter=",", Columns=22, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"customer_id", type text}, {"tenure_months", Int64.Type}, {"tenure_cohort", type text}, {"tenure_cohort_order", Int64.Type}, {"payment_method", type text}, {"paperless_billing", type text}, {"is_autopay", Int64.Type}, {"monthly_charges", type number}, {"total_charges", type number}, {"total_charges_imputed", Int64.Type}, {"annual_revenue_run_rate", type number}, {"monthly_charge_tier", type text}, {"churn_flag", Int64.Type}, {"churn_status", type text}, {"mrr_lost", type number}, {"arr_lost", type number}, {"matured_6m_flag", Int64.Type}, {"matured_12m_flag", Int64.Type}, {"calibrated_churn_prob", type number}, {"intervention_tier", type text}, {"actionable_at_risk_mrr", type number}, {"actionable_at_risk_arr", type number}})
+				in
+					#"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table

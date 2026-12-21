@@ -803,19 +803,31 @@ def train_calibrate_and_score(df: pd.DataFrame) -> tuple[dict[str, Any], pd.Data
     active = bi_df[bi_df["churn_flag"] == 0].copy()
     roi_analysis = _compute_net_roi_sensitivity(active, best_threshold)
 
-    # Export relational ML risk fact table for multi-table SQL joins
+    # Export relational ML risk fact table and enrich fact_billing.csv for Star-Schema Power BI
     RISK_FACT_CSV.parent.mkdir(parents=True, exist_ok=True)
-    bi_df[
-        [
-            "customer_id",
-            "predicted_churn_prob",
+    risk_cols = [
+        "customer_id",
+        "predicted_churn_prob",
+        "calibrated_churn_prob",
+        "intervention_tier",
+        "risk_tier",
+        "actionable_at_risk_mrr",
+        "actionable_at_risk_arr",
+    ]
+    bi_df[risk_cols].to_csv(RISK_FACT_CSV, index=False)
+
+    fact_billing_path = RISK_FACT_CSV.parent / "fact_billing.csv"
+    if fact_billing_path.exists():
+        fb = pd.read_csv(fact_billing_path)
+        ml_attach = [
             "calibrated_churn_prob",
             "intervention_tier",
-            "risk_tier",
             "actionable_at_risk_mrr",
             "actionable_at_risk_arr",
         ]
-    ].to_csv(RISK_FACT_CSV, index=False)
+        fb = fb.drop(columns=[c for c in ml_attach if c in fb.columns])
+        fb = fb.merge(bi_df[["customer_id"] + ml_attach], on="customer_id", how="left")
+        fb.to_csv(fact_billing_path, index=False)
 
     predictive_summary = {
         "split_strategy": "Stratified 80/20 Holdout (5,634 train / 1,409 test) + 5-Fold CV OOF PR-Curve Threshold Tuning",

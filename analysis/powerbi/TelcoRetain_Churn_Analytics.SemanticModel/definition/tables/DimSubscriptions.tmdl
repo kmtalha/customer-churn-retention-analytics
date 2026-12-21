@@ -1,0 +1,123 @@
+table DimSubscriptions
+	lineageTag: 85d88bd0-01ab-403f-9d7a-c71bf1ac4a40
+
+	column customer_id
+		dataType: string
+		isKey
+		lineageTag: 3a300ae8-7adf-417f-b016-d717b4b057e1
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_type
+		dataType: string
+		lineageTag: f6ee2550-cbfb-446b-b3f5-4ace593138bb
+		summarizeBy: none
+		sourceColumn: contract_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column internet_service
+		dataType: string
+		lineageTag: 23820f48-0d8a-4c8a-a2b7-914a0df6c0c6
+		summarizeBy: none
+		sourceColumn: internet_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone_service
+		dataType: string
+		lineageTag: b1f585bc-4867-4843-b7db-3239cf5537a6
+		summarizeBy: none
+		sourceColumn: phone_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column multiple_lines
+		dataType: string
+		lineageTag: 32b50ae5-05ed-4179-8bb8-390185efa814
+		summarizeBy: none
+		sourceColumn: multiple_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column online_security
+		dataType: string
+		lineageTag: 3019a2ef-5e6f-4813-a326-729b9c32824b
+		summarizeBy: none
+		sourceColumn: online_security
+
+		annotation SummarizationSetBy = Automatic
+
+	column online_backup
+		dataType: string
+		lineageTag: 09c2e7f8-bf70-49b7-8b6e-2f204a7dd0a6
+		summarizeBy: none
+		sourceColumn: online_backup
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_protection
+		dataType: string
+		lineageTag: e9dab13e-3871-4f49-bc3e-2a406617ae16
+		summarizeBy: none
+		sourceColumn: device_protection
+
+		annotation SummarizationSetBy = Automatic
+
+	column tech_support
+		dataType: string
+		lineageTag: d95f96a4-26a3-4353-bdc7-38a21e3522e4
+		summarizeBy: none
+		sourceColumn: tech_support
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_tv
+		dataType: string
+		lineageTag: f3b5cd3e-4889-43b2-82d3-08ecc3a1fd91
+		summarizeBy: none
+		sourceColumn: streaming_tv
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_movies
+		dataType: string
+		lineageTag: 49ccd050-bc43-4526-bc3d-1a5e78073a8c
+		summarizeBy: none
+		sourceColumn: streaming_movies
+
+		annotation SummarizationSetBy = Automatic
+
+	column addon_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: aafbcb78-ff2d-435d-95ba-da0345da0790
+		summarizeBy: sum
+		sourceColumn: addon_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column security_support_bundle
+		dataType: string
+		lineageTag: 1f5b93f0-13be-4bc9-b6e9-fa067da94f03
+		summarizeBy: none
+		sourceColumn: security_support_bundle
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSubscriptions = m
+		mode: import
+		source =
+				let
+					FilePath = Text.TrimEnd(DataFolderPath, {"\", "/"}) & "\" & "dim_subscriptions.csv",
+					Source = Csv.Document(File.Contents(FilePath), [Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"customer_id", type text}, {"contract_type", type text}, {"internet_service", type text}, {"phone_service", type text}, {"multiple_lines", type text}, {"online_security", type text}, {"online_backup", type text}, {"device_protection", type text}, {"tech_support", type text}, {"streaming_tv", type text}, {"streaming_movies", type text}, {"addon_count", Int64.Type}, {"security_support_bundle", type text}})
+				in
+					#"Changed Type"
+
+		annotation PBI_NavigationStepName = Navigation
+
+		annotation PBI_ResultType = Table

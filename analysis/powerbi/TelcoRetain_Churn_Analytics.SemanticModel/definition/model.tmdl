@@ -6,7 +6,9 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-	annotation PBI_QueryOrder = ["DataFolderPath", "FactTelcoChurn"]
+	annotation PBI_QueryOrder = ["DataFolderPath", "FactBilling", "DimCustomers", "DimSubscriptions"]
 
-ref table FactTelcoChurn
+ref table FactBilling
+ref table DimCustomers
+ref table DimSubscriptions
 ref cultureInfo en-US
