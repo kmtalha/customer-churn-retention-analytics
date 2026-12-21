@@ -6,6 +6,7 @@
 ![Power BI](https://img.shields.io/badge/Power%20BI-3--Page%20SaaS%20.pbip%20(FinTech)-10B981?style=flat-square)
 ![Scikit-Learn](https://img.shields.io/badge/ML-PR--Curve%20Threshold%20Tuning-0D9488?style=flat-square)
 ![Pytest](https://img.shields.io/badge/Tests-6%2F6%20Pytest%20PASS-059669?style=flat-square)
+![License: MIT](https://img.shields.io/badge/License-MIT-064E3B?style=flat-square)
 
 An end-to-end, production-grade **Customer Churn, Cohort Survival & Revenue-at-Risk** analytics portfolio project built on **7,043** telecom subscribers (**$5.47M ARR**). The project pairs **read-only analytical SQL (CTEs & Window Functions)**, **statistician-grade confounding control (HC3 OLS + VIF)**, **PR-curve threshold-tuned Machine Learning**, a **3-page SaaS Power BI Desktop project (`.pbip`, FinTech palette)**, a **live-formula Excel executive workbook**, an **executed Jupyter Notebook**, and **automated CI / `pytest` QA verification**.
 
@@ -79,6 +80,7 @@ customer-churn-retention-analytics/
 ├── tests/
 │   └── test_pipeline.py                                  # 6 pytest checks (rows, PII, reconciliation, SQL, ML, BI)
 ├── DEV_WALKTHROUGH.md                                    # Detailed Bengali developer walkthrough & Interview Q&A
+├── LICENSE                                               # MIT License
 ├── requirements.txt                                      # Pinned Python dependencies
 └── README.md                                             # This portfolio overview
 ```
@@ -115,3 +117,9 @@ pytest -v
 `customer-churn` · `cohort-retention` · `revenue-at-risk` · `survival-analysis` · `power-bi-pbip` · `duckdb-sql` · `scikit-learn` · `threshold-tuning` · `data-analytics-portfolio` · `executive-dashboard`
 
 > Looking for a complete Bengali technical walkthrough with Data Analyst / Data Scientist interview Q&A? Read [DEV_WALKTHROUGH.md](DEV_WALKTHROUGH.md).
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
