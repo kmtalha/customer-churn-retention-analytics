@@ -1,0 +1,46 @@
+name: Telco Churn Analytics CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run deterministic ETL & EDA pipeline (when dataset is present)
+        run: |
+          if [ -f "data/WA_Fn-UseC_-Telco-Customer-Churn.csv" ]; then
+            python technical_pack/clean_data.py
+            python technical_pack/eda_analysis.py
+            python technical_pack/generate_charts.py
+            python technical_pack/build_excel_workbook.py
+            python technical_pack/build_and_execute_notebook.py
+          else
+            echo "Raw dataset excluded from repo; running verification on committed artifacts."
+          fi
+
+      - name: Run pytest verification suite
+        run: |
+          if [ -f "analysis/cleaned_data.csv" ]; then
+            pytest -v
+          else
+            python -m py_compile technical_pack/*.py tests/*.py
+          fi
